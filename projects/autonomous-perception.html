@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Technical case study of Autonomous Perception Dashboard: YOLOv8n + DeepSORT benchmarked over 1,000 frames on NVIDIA L4 at 106.47 FPS model-only and 72.02 FPS full pipeline." />
+  <title>Case Study: Autonomous Perception Dashboard | Eslam Mohammed Abdullah</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="navbar scrolled">
+    <nav class="container nav-inner" aria-label="Case study navigation">
+      <a href="../index.html" class="brand"><span class="brand-mark">&lt;</span>Eslam<span class="brand-mark">/&gt;</span></a>
+      <div class="nav-actions">
+        <a href="../index.html#projects" class="btn-nav-cv">← All Projects</a>
+        <a href="https://github.com/Eslammohammedd/autonomous-perception-dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.85rem;">GitHub Repo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" style="padding: calc(var(--nav-h) + 3rem) 0 4rem; max-width: 920px;">
+    <span class="section-kicker">CASE STUDY · COMPUTER VISION · REAL-TIME BENCHMARK</span>
+    <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 0.4rem 0 0.8rem;">Autonomous Perception Dashboard</h1>
+    <p class="hero-lead" style="max-width: 72ch;">
+      Traffic perception prototype combining pretrained <strong>YOLOv8n</strong> detection, <strong>DeepSORT</strong> multi-object tracking (auto CPU/GPU), low-light gamma enhancement, GDPR Gaussian blurring, and interactive Plotly telemetry — benchmarked across <strong>1,000 frames</strong> on an <strong>NVIDIA L4 GPU</strong>.
+    </p>
+
+    <div class="modal-scope" style="margin-bottom: 2rem;">
+      <strong>Scope &amp; Benchmark Honesty:</strong> This is a computer vision perception prototype, not a production autonomous-driving control stack. Monocular speed and distance estimates are approximate without camera homography calibration, and all FPS metrics below were measured specifically on an <strong>NVIDIA L4 GPU</strong> at <code>768×432</code>.
+    </div>
+
+    <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 2.2rem;">
+      <div class="metric-card"><span class="metric-val">106.47 FPS</span><span class="metric-name">Model-Only Speed</span><span class="metric-sub">9.20 ms median · 421 MB VRAM</span></div>
+      <div class="metric-card"><span class="metric-val">72.02 FPS</span><span class="metric-name">Full Pipeline Speed</span><span class="metric-sub">Detection + DeepSORT + Blur</span></div>
+      <div class="metric-card"><span class="metric-val">10.32 ms</span><span class="metric-name">Median Latency</span><span class="metric-sub">Full pipeline per frame</span></div>
+      <div class="metric-card"><span class="metric-val">25.84 ms</span><span class="metric-name">P95 Latency</span><span class="metric-sub">526.45 MB Peak VRAM</span></div>
+    </div>
+
+    <section style="margin-bottom: 2.2rem;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 0.75rem;">1. Pipeline Architecture</h2>
+      <ul class="tl-list">
+        <li><strong>Preprocessing:</strong> Optional low-light gamma enhancement in OpenCV to stabilize detection in dim frames.</li>
+        <li><strong>Detection &amp; Tracking:</strong> Pretrained <code>YOLOv8n</code> paired with <code>DeepSORT</code> for persistent vehicle/pedestrian IDs with automatic CPU/GPU fallback.</li>
+        <li><strong>Privacy &amp; Telemetry:</strong> Gaussian blurring for privacy-sensitive regions (GDPR prototype) and real-time Plotly/Streamlit telemetry charts.</li>
+        <li><strong>Benchmark Protocol:</strong> 20 warm-up frames excluded, followed by 1,000 timed frames across 2 licensed traffic videos at <code>768×432</code> on NVIDIA L4.</li>
+      </ul>
+    </section>
+
+    <section style="margin-bottom: 2.2rem;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">2. Recorded Output &amp; On-Demand Demo Clip</h2>
+      <figure style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem;">
+        <img src="../assets/av_perception_screenshot.png" alt="Autonomous Perception Dashboard tracking screenshot" style="border-radius: 8px; width: 100%;" />
+        <figcaption style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.6rem;">Figure 1: Real Streamlit perception dashboard showing bounding boxes, persistent DeepSORT IDs, and telemetry.</figcaption>
+      </figure>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem;">
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <strong>Recorded Benchmark Clip (3.5 MB GIF):</strong> Loaded on demand to keep initial page weight fast.
+        </p>
+        <button type="button" id="load-gif-btn" class="btn btn-secondary">Load Recorded Detection Demo GIF</button>
+        <div id="gif-container" style="margin-top: 0.85rem;" hidden></div>
+      </div>
+    </section>
+
+    <div class="card-actions" style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+      <a href="https://github.com/Eslammohammedd/autonomous-perception-dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source Code</a>
+      <a href="elevvo-codveda.html" class="btn btn-secondary">Next Case Study: Elevvo NLP &amp; Codveda DS →</a>
+    </div>
+  </main>
+
+  <script>
+    if (localStorage.getItem('portfolio_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    document.getElementById('load-gif-btn')?.addEventListener('click', (e) => {
+      const box = document.getElementById('gif-container');
+      box.innerHTML = '<img src="../assets/av_perception_demo.gif" alt="Recorded YOLOv8 and DeepSORT traffic perception clip" style="border-radius:8px;width:100%;" />';
+      box.hidden = false;
+      e.target.disabled = true;
+      e.target.textContent = 'Recorded Demo Loaded';
+    });
+  </script>
+</body>
+</html>

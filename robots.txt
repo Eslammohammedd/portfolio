@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eslammohammedd.github.io/portfolio/sitemap.xml
