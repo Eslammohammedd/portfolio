@@ -17,7 +17,8 @@ HTML_FILES = [
     ROOT / "404.html",
     ROOT / "projects" / "medical-image-diagnosis.html",
     ROOT / "projects" / "autonomous-perception.html",
-    ROOT / "projects" / "elevvo-codveda.html",
+    ROOT / "projects" / "elevvo-nlp.html",
+    ROOT / "projects" / "codveda-data-science.html",
 ]
 
 SECRET_PATTERNS = [
