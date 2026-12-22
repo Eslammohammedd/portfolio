@@ -58,7 +58,7 @@
         <div class="case-meta-grid">
           <div class="case-meta-item"><span class="lbl">Dataset</span><span class="val">KITTI 2D (4 Classes)</span></div>
           <div class="case-meta-item"><span class="lbl">Fine-Tuned mAP50</span><span class="val">0.7845 (+148.6%)</span></div>
-          <div class="case-meta-item"><span class="lbl">KITTI Model-Only GPU</span><span class="val">104.47 FPS (L4)</span></div>
+          <div class="case-meta-item"><span class="lbl">KITTI + DeepSORT</span><span class="val">39.60 FPS (L4)</span></div>
           <div class="case-meta-item"><span class="lbl">Stack</span><span class="val">PyTorch · YOLOv8 · DeepSORT</span></div>
         </div>
       </div>
@@ -104,29 +104,29 @@
       </section>
 
       <section class="case-section">
-        <h2>Throughput &amp; Latency Benchmarks (Separated by Scope)</h2>
-        <div class="note-callout">
-          <strong>Benchmark Separation:</strong> Model-only inference speeds and full DeepSORT tracking pipeline speeds are reported separately below so baseline and fine-tuned runs are never conflated.
-        </div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Throughput and latency benchmarks table">
+        <h2>Detection and tracking speed</h2>
+        <p>On an NVIDIA L4, the fine-tuned YOLOv8n detector processed 102.61 frames per second on its own and 39.60 FPS with DeepSORT tracking.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="YOLOv8n throughput and latency on NVIDIA L4">
           <table class="data-table">
             <thead>
-              <tr><th>Configuration</th><th>Hardware</th><th>Throughput</th><th>Median Latency</th></tr>
+              <tr><th>Configuration</th><th>Mean FPS</th><th>Median (ms)</th><th>P95 (ms)</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Fine-Tuned KITTI YOLOv8n (Model-Only)</strong></td><td>NVIDIA L4 GPU</td><td class="num">104.47 FPS</td><td class="num">9.43 ms</td></tr>
-              <tr><td>Baseline COCO YOLOv8n (Model-Only, 1,000 frames)</td><td>NVIDIA L4 GPU</td><td class="num">106.47 FPS</td><td class="num">9.20 ms</td></tr>
-              <tr><td>Baseline COCO YOLOv8n + DeepSORT + Drawing (Full Pipeline)</td><td>NVIDIA L4 GPU</td><td class="num">72.02 FPS</td><td class="num">10.32 ms</td></tr>
-              <tr><td>Fine-Tuned KITTI YOLOv8n (Inference-Only Export)</td><td>CPU (Colab)</td><td class="num">4.68 FPS</td><td class="num">213.7 ms</td></tr>
+              <tr><td>COCO</td><td class="num">101.38</td><td class="num">9.59</td><td class="num">11.99</td></tr>
+              <tr><td>COCO + DeepSORT</td><td class="num">43.49</td><td class="num">24.16</td><td class="num">29.93</td></tr>
+              <tr><td>KITTI</td><td class="num">102.61</td><td class="num">9.62</td><td class="num">10.74</td></tr>
+              <tr><td>KITTI + DeepSORT</td><td class="num">39.60</td><td class="num">24.83</td><td class="num">32.54</td></tr>
             </tbody>
           </table>
         </div>
+        <p>Each run measured 1,000 frames after 20 warm-up frames. All four configurations used image size 640, batch size 1, confidence 0.25 and IoU 0.45. The COCO baseline used bicycle as a proxy for cyclist.</p>
+        <p>The input lacked ground-truth track IDs, so these measurements describe speed only. A separate CPU test of the exported KITTI detector measured 4.68 FPS.</p>
       </section>
 
       <section class="case-section">
         <h2>Limitations &amp; Next Steps</h2>
         <ul>
-          <li>A dedicated end-to-end DeepSORT tracking benchmark using the fine-tuned KITTI weights on labeled multi-object tracking sequences (MOTA/IDF1) is planned next.</li>
+          <li>The next step is to evaluate tracking quality on labeled sequences using MOTA and IDF1.</li>
           <li>Monocular speed estimation depends on camera calibration assumptions and is intended for prototype visualization rather than safety-critical control.</li>
         </ul>
       </section>
