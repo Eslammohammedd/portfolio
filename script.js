@@ -246,13 +246,14 @@
     el.addEventListener('click', closeModal);
   });
   document.addEventListener('keydown', e => {
-    if (modal && !modal.hidden) {
-      if (e.key === 'Escape') closeModal();
-      else trapFocus(modal, e);
-    }
-    if (recModal && !recModal.hidden) {
-      if (e.key === 'Escape') { recModal.hidden = true; document.body.style.overflow = ''; lastFocusEl?.focus?.(); }
-      else trapFocus(recModal, e);
+    const activeModal = (modal && !modal.hidden) ? modal : ((recModal && !recModal.hidden) ? recModal : null);
+    if (!activeModal) return;
+    if (e.key === 'Escape') {
+      activeModal.hidden = true;
+      document.body.style.overflow = '';
+      lastFocusEl?.focus?.();
+    } else {
+      trapFocus(activeModal, e);
     }
   });
 
