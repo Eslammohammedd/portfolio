@@ -54,7 +54,12 @@ def check_local_refs(html_path: Path, txt: str) -> tuple[int, list[str]]:
         if not clean_ref:
             continue
         checked += 1
-        if not (html_path.parent / clean_ref).resolve().exists():
+        if clean_ref.startswith("/portfolio/"):
+            rel_sub = clean_ref[len("/portfolio/"):]
+            target = (ROOT / (rel_sub if rel_sub else "index.html")).resolve()
+        else:
+            target = (html_path.parent / clean_ref).resolve()
+        if not target.exists():
             issues.append(f"Broken local reference: {ref}")
     return checked, issues
 

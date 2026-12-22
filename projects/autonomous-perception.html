@@ -35,7 +35,7 @@
         </ul>
       </nav>
       <div class="nav-controls">
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">Dark mode</button>
         <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
         </button>
@@ -87,16 +87,17 @@
       </section>
 
       <section class="case-section">
-        <h2>Detection Evaluation (KITTI 2D Held-Out Test Split)</h2>
-        <div class="table-scroll">
+        <h2>Detection Evaluation (KITTI 2D Held-Out Test Split — 952 Images, 5,439 Boxes)</h2>
+        <p>Macro-averaged per-class metrics evaluated on the scene-clustered held-out test split (Car, Truck, Pedestrian, Cyclist); F1 is the harmonic mean of overall Precision and Recall.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="KITTI 2D detection evaluation metrics table">
           <table class="data-table">
             <thead>
               <tr><th>Model</th><th>Precision</th><th>Recall</th><th>mAP50</th><th>mAP50-95</th><th>F1 Score</th></tr>
             </thead>
             <tbody>
-              <tr><td>Baseline YOLOv8n (COCO Pretrained)</td><td class="num">0.4357</td><td class="num">0.3401</td><td class="num">0.3155</td><td class="num">0.1633</td><td class="num">0.3820</td></tr>
-              <tr><td><strong>Fine-Tuned YOLOv8n (KITTI 4-Class)</strong></td><td class="num">0.8315</td><td class="num">0.7227</td><td class="num">0.7845</td><td class="num">0.5213</td><td class="num">0.7733</td></tr>
-              <tr><td>Relative Improvement</td><td class="num">+90.8%</td><td class="num">+112.5%</td><td class="num">+148.6%</td><td class="num">+219.3%</td><td class="num">+102.4%</td></tr>
+              <tr><td>Baseline YOLOv8n (COCO Pretrained)</td><td class="num">0.3839</td><td class="num">0.3690</td><td class="num">0.3155</td><td class="num">0.1633</td><td class="num">0.3763</td></tr>
+              <tr><td><strong>Fine-Tuned YOLOv8n (KITTI 4-Class)</strong></td><td class="num">0.8461</td><td class="num">0.7120</td><td class="num">0.7845</td><td class="num">0.5213</td><td class="num">0.7733</td></tr>
+              <tr><td>Relative Improvement</td><td class="num">+120.4%</td><td class="num">+93.0%</td><td class="num">+148.6%</td><td class="num">+219.3%</td><td class="num">+105.5%</td></tr>
             </tbody>
           </table>
         </div>
@@ -107,7 +108,7 @@
         <div class="note-callout">
           <strong>Benchmark Separation:</strong> Model-only inference speeds and full DeepSORT tracking pipeline speeds are reported separately below so baseline and fine-tuned runs are never conflated.
         </div>
-        <div class="table-scroll">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Throughput and latency benchmarks table">
           <table class="data-table">
             <thead>
               <tr><th>Configuration</th><th>Hardware</th><th>Throughput</th><th>Median Latency</th></tr>
