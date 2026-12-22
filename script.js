@@ -113,10 +113,10 @@
       image: 'assets/av_perception_screenshot.png',
       imageAlt: 'Autonomous Perception Dashboard interface and tracking visualization',
       bullets: [
-        'Extended 1,000-frame benchmark (20 warm-up frames across 2 licensed traffic videos at 768×432) executed on an NVIDIA L4 GPU.',
-        'Model-only throughput: 106.47 FPS (9.20 ms median latency, 421.03 MB VRAM).',
-        'Full pipeline throughput (detection + DeepSORT + enhancement + blurring + telemetry): 72.02 FPS (10.32 ms median, 25.84 ms P95 latency, 526.45 MB VRAM).',
-        'Packaged with Streamlit, Plotly, Docker, and automated CI checks.'
+        'Fine-tuned YOLOv8n on KITTI 2D (6,354 clean images, 4 classes, scene-clustered 70/15/15 split, 25 epochs with AMP on NVIDIA L4).',
+        'Held-out test split (952 images, 5,439 instances): mAP50 improved from 0.3155 to 0.7845 (+148.6%), mAP50-95 from 0.1633 to 0.5213 (+219.3%), and F1 from 0.3763 to 0.7733.',
+        'Per-class mAP50: car 0.9348, truck 0.8549, cyclist 0.7334, pedestrian 0.6147; inference 104.47 FPS mean (9.43 ms median) on NVIDIA L4.',
+        'Full perception pipeline (YOLOv8n + DeepSORT + low-light enhancement + GDPR blurring + Plotly telemetry): 72.02 FPS (10.32 ms median, 25.84 ms P95) over 1,000 frames.'
       ],
       scope: 'Monocular speed and distance estimates are approximate without camera homography calibration. Benchmarks are measured on NVIDIA L4 GPU.',
       links: [
