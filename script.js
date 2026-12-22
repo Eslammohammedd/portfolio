@@ -382,7 +382,7 @@
   function renderMedThresh(idx) {
     const p = medPts[idx];
     if (!p || !medVal || !medMetrics || !medNote) return;
-    medVal.textContent = idx === 2 ? '0.4795 (Canonical clean_val_v2 Youden\'s J)' : `${p.t.toFixed(2)} (Illustrative Tradeoff Point)`;
+    medVal.textContent = idx === 2 ? '0.4795 (Validation-Tuned Youden\'s J)' : `${p.t.toFixed(2)} (Illustrative Tradeoff Point)`;
     medMetrics.innerHTML = `<span><strong>${p.recall}%</strong> Recall</span><span><strong>${p.specificity}%</strong> Specificity</span><span><strong>${p.f1}%</strong> F1</span><span><strong>0.9899</strong> AUROC</span>`;
     medNote.textContent = p.note;
   }

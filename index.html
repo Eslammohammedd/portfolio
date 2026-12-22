@@ -3,15 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="Eslam Mohammed Abdullah — Artificial Intelligence & Machine Learning Engineer at Cairo University (FCAI). Portfolio featuring PyTorch Computer Vision, Hugging Face NLP, leak-free ML pipelines, and FastAPI systems." />
   <meta name="author" content="Eslam Mohammed Abdullah" />
   <meta property="og:title" content="Eslam Mohammed Abdullah | AI & Machine Learning Engineer" />
   <meta property="og:description" content="Reproducible Machine Learning, Computer Vision, NLP, and FastAPI projects backed by real benchmarks and automated pytest CI." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://eslammohammedd.github.io/portfolio/" />
-  <meta property="og:image" content="https://eslammohammedd.github.io/portfolio/assets/og-preview.png" />
-  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="canonical" href="https://eslammohammedd.github.io/portfolio/" />
   <title>Eslam Mohammed Abdullah | AI & Machine Learning Portfolio</title>
@@ -98,8 +94,8 @@
 
           <p class="hero-lead">
             I build reproducible <strong>Computer Vision</strong>, <strong>NLP</strong>, and <strong>Machine Learning</strong>
-            systems in PyTorch, Scikit-learn, Hugging Face, and FastAPI — backed by leak-free evaluation,
-            Docker containerization, and automated CI testing.
+            systems in PyTorch, Scikit-learn, Hugging Face, and FastAPI — backed by cross-split duplicate checks,
+            validation-only threshold calibration, Docker containerization, and automated CI testing.
           </p>
 
           <div class="hero-actions">
@@ -119,7 +115,7 @@
         <aside class="hero-panel" aria-label="Verified Engineering Highlights">
           <div class="panel-header">
             <span class="mono-label">VERIFIED BENCHMARKS &amp; CREDENTIALS</span>
-            <span class="panel-tag">Phase 3C Audited</span>
+            <span class="panel-tag">Reproducible Results</span>
           </div>
           <div class="metrics-grid">
             <div class="metric-card">
@@ -165,7 +161,7 @@
               I am an Artificial Intelligence undergraduate at <strong>Cairo University's Faculty of Computers and Artificial Intelligence (FCAI)</strong>, maintaining a <strong>3.75 / 4.0 GPA</strong> (Expected Graduation: June 2027).
             </p>
             <p>
-              My focus is bridging ML experimentation with clean software engineering: preventing data leakage through strict validation splits and Scikit-learn Pipelines, verifying image datasets with MD5 deduplication, benchmarking inference latency on GPU, and shipping containerized apps tested with <code>pytest</code> and GitHub Actions.
+              My focus is bridging ML experimentation with clean software engineering: using Scikit-learn preprocessing pipelines fit strictly on training folds, auditing image splits with MD5 duplicate checks, benchmarking inference latency on GPU, and shipping containerized apps tested with <code>pytest</code> and GitHub Actions.
             </p>
             <p>
               Through remote internships at <strong>Codveda Technologies</strong> (Data Science) and <strong>Elevvo Pathways</strong> (NLP), along with AWS Academy Cloud Architecting and Cisco AI Technical Practitioner training, I have built a portfolio of verifiable, reproducible systems ready for technical review.
@@ -188,7 +184,7 @@
             <div class="fact-card">
               <span class="fact-label">Core Engineering Standards</span>
               <h3>Reproducibility &amp; Testing</h3>
-              <p>Leak-free Pipelines, Docker, GitHub Actions CI</p>
+              <p>Scikit-learn Pipelines, Docker, GitHub Actions CI</p>
               <span class="fact-meta">59+ automated pytest checks across 4 repos</span>
             </div>
             <div class="fact-card">
@@ -305,7 +301,7 @@
                 <span>Transformers</span><span>DistilBERT</span><span>T5-Small</span><span>SentenceTransformers</span><span>spaCy</span><span>Streamlit</span>
               </div>
               <div class="card-actions">
-                <a href="projects/elevvo-nlp.html" class="btn-card btn-card-primary">View Case Study</a>
+                <a href="projects/elevvo-codveda.html" class="btn-card btn-card-primary">View Case Study</a>
                 <a href="https://github.com/Eslammohammedd/Elevvo-NLP-Internship" target="_blank" rel="noopener noreferrer" class="btn-card">View Source Code</a>
                 <a href="elevvo/Elevvo_Portfolio.html" target="_blank" rel="noopener noreferrer" class="btn-card">Showcase</a>
               </div>
@@ -323,7 +319,7 @@
                 <span class="project-year">May–Jun 2026</span>
               </div>
               <p class="project-desc">
-                Nine structured data science workflows refactored into leak-free Scikit-learn Pipelines and ColumnTransformers: house price regression, Iris SVM, chronological SARIMAX forecasting, 5-fold CV NLP sentiment, and TensorFlow MNIST neural networks.
+                Nine structured data science workflows refactored into modular Scikit-learn Pipelines and ColumnTransformers fit strictly on training folds: house price regression, Iris SVM, chronological SARIMAX forecasting, 5-fold CV NLP sentiment, and TensorFlow MNIST neural networks.
               </p>
               <div class="metric-strip">
                 <span><strong>R² 0.8921</strong> Reg</span>
@@ -335,7 +331,7 @@
                 <span>Scikit-learn</span><span>SARIMAX</span><span>TensorFlow 2.21</span><span>Pandas</span><span>Statsmodels</span><span>CI</span>
               </div>
               <div class="card-actions">
-                <a href="projects/codveda-data-science.html" class="btn-card btn-card-primary">View Case Study</a>
+                <a href="projects/elevvo-codveda.html" class="btn-card btn-card-primary">View Case Study</a>
                 <a href="https://github.com/Eslammohammedd/Codveda-Technologies-Data-Science-Intern" target="_blank" rel="noopener noreferrer" class="btn-card">View Source Code</a>
               </div>
             </div>
@@ -449,13 +445,13 @@
         <div id="pg-med-explorer" class="pg-panel" hidden>
           <div class="pg-head">
             <div>
-              <h3>DenseNet121 Threshold &amp; Grad-CAM Explorer (clean_val_v2)</h3>
+              <h3>DenseNet121 Threshold &amp; Grad-CAM Explorer (Deduplicated Validation Split)</h3>
               <p class="pg-desc">Inspect how decision threshold affects Recall, Specificity, and F1 on PneumoniaMNIST (624 held-out test images, 0.9899 AUROC). Educational/research prototype only — not for clinical use.</p>
             </div>
             <a href="projects/medical-image-diagnosis.html" class="btn-card">Full Case Study →</a>
           </div>
           <div class="pg-slider-box">
-            <label for="pg-thresh-slider">Operating Threshold Index: <strong id="pg-thresh-val">0.48 (Canonical Youden's J: 0.4795)</strong></label>
+            <label for="pg-thresh-slider">Operating Threshold Index: <strong id="pg-thresh-val">0.48 (Validation Youden's J: 0.4795)</strong></label>
             <input id="pg-thresh-slider" type="range" min="0" max="4" step="1" value="2" />
             <div id="pg-thresh-metrics" class="metric-strip" style="margin-top: 0.75rem;"></div>
             <p id="pg-thresh-note" class="form-note" style="margin-top: 0.45rem;"></p>
@@ -513,7 +509,7 @@
                 <span class="tl-date">May 2026 – Jun 2026</span>
               </div>
               <ul class="tl-list">
-                <li>Completed 9 end-to-end tasks across 3 tiers and refactored preprocessing into leak-free Scikit-learn <code>Pipeline</code> and <code>ColumnTransformer</code> modules verified by 8/8 passing <code>pytest</code> tests and GitHub Actions CI.</li>
+                <li>Completed 9 end-to-end tasks across 3 tiers and refactored preprocessing into Scikit-learn <code>Pipeline</code> and <code>ColumnTransformer</code> modules fit strictly on training folds, verified by 8/8 passing <code>pytest</code> tests and GitHub Actions CI.</li>
                 <li>Delivered house price regression (<code>R² = 0.8921</code>, <code>RMSE = 2.8130</code>), 3-class Iris SVM (<code>96.67%</code> accuracy), chronological SARIMAX forecasting (RMSE reduced from <code>80.66</code> to <code>75.63</code>), 5-fold CV NLP sentiment (<code>64.25%</code> Macro-F1), and TensorFlow MNIST (<code>97.51%</code>).</li>
               </ul>
               <div class="tl-links">

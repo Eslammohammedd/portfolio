@@ -45,7 +45,7 @@ window.PORTFOLIO_DATA = {
     medicalThresholds: [
       { t: 0.20, recall: 99.7, specificity: 68.4, f1: 91.2, note: 'High sensitivity, higher false-positive rate.' },
       { t: 0.35, recall: 99.5, specificity: 78.6, f1: 93.8, note: 'Strong recall with moderate false positives.' },
-      { t: 0.48, recall: 99.49, specificity: 83.33, f1: 94.98, note: 'Canonical clean_val_v2 Youden\'s J threshold (0.4795) — Acc 93.43%, AUROC 0.9899.' },
+      { t: 0.48, recall: 99.49, specificity: 83.33, f1: 94.98, note: 'Validation-tuned Youden\'s J threshold (0.4795) on deduplicated split — Acc 93.43%, AUROC 0.9899.' },
       { t: 0.65, recall: 97.4, specificity: 88.9, f1: 95.3, note: 'Higher specificity, slight drop in pneumonia recall.' },
       { t: 0.85, recall: 93.1, specificity: 93.6, f1: 94.1, note: 'Conservative operating point; fewer false alarms but misses more positives.' }
     ],

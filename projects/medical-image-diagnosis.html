@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="Technical case study of Medical Image Diagnosis System: DenseNet121 transfer learning on PneumoniaMNIST with MD5 deduplication, validation thresholding (0.4795), 0.9899 AUROC, Grad-CAM, and Docker." />
   <title>Case Study: Medical Image Diagnosis System | Eslam Mohammed Abdullah</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
@@ -36,7 +35,7 @@
 
     <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 2.2rem;">
       <div class="metric-card"><span class="metric-val">93.43%</span><span class="metric-name">Test Accuracy</span><span class="metric-sub">624 held-out images</span></div>
-      <div class="metric-card"><span class="metric-val">0.9899</span><span class="metric-name">ROC-AUC</span><span class="metric-sub">clean_val_v2 run</span></div>
+      <div class="metric-card"><span class="metric-val">0.9899</span><span class="metric-name">ROC-AUC</span><span class="metric-sub">Deduplicated val split</span></div>
       <div class="metric-card"><span class="metric-val">99.49%</span><span class="metric-name">Recall (Sensitivity)</span><span class="metric-sub">TP=388, FN=2</span></div>
       <div class="metric-card"><span class="metric-val">83.33%</span><span class="metric-name">Specificity</span><span class="metric-sub">TN=195, FP=39</span></div>
       <div class="metric-card"><span class="metric-val">94.98%</span><span class="metric-name">F1 Score</span><span class="metric-sub">Threshold 0.4795</span></div>
@@ -45,7 +44,7 @@
     <section style="margin-bottom: 2.2rem;">
       <h2 style="font-size: 1.35rem; margin-bottom: 0.75rem;">1. Problem Statement &amp; Leakage Audit</h2>
       <p style="color: var(--text-muted); margin-bottom: 0.8rem;">
-        Medical imaging models frequently suffer from inflated validation metrics caused by duplicate images leaking across splits and arbitrary threshold selection on test sets. During Phase 3C auditing, MD5 hashing uncovered <strong>8 exact duplicates</strong> overlapping between the official training and validation splits.
+        Medical imaging models frequently suffer from inflated validation metrics caused by duplicate images overlapping across splits and arbitrary threshold selection on test sets. Running MD5 hash checks uncovered <strong>8 exact duplicates</strong> overlapping between the official training and validation splits.
       </p>
       <ul class="tl-list">
         <li>Removed all 8 train/validation duplicates to form <code>clean_val</code> (516 images) with verified zero overlap (<code>train ∩ clean_val = 0</code>, <code>train ∩ test = 0</code>, <code>clean_val ∩ test = 0</code>).</li>
@@ -64,7 +63,7 @@
     </section>
 
     <section style="margin-bottom: 2.2rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">3. Verified Evaluation Visuals (clean_val_v2)</h2>
+      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">3. Verified Evaluation Visuals</h2>
       <div style="display: grid; gap: 1.25rem;">
         <figure style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem;">
           <img src="../assets/medical_gradcam_samples_v2.png" alt="Grad-CAM visual explanations on chest X-ray samples" loading="lazy" style="border-radius: 8px; width: 100%;" />
