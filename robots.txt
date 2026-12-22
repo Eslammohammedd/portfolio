@@ -1,3 +1,4 @@
-# Preview mode: disallow search engine indexing until final launch approval
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://eslammohammedd.github.io/portfolio/sitemap.xml
