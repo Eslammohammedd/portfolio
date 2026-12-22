@@ -3,96 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Technical case study of Medical Image Diagnosis System: DenseNet121 transfer learning on PneumoniaMNIST with MD5 deduplication, validation thresholding (0.4795), 0.9899 AUROC, Grad-CAM, and Docker." />
-  <title>Case Study: Medical Image Diagnosis System | Eslam Mohammed Abdullah</title>
+  <title>Medical Image Diagnosis System — Case Study | Eslam Mohammed Abdullah</title>
+  <meta name="description" content="Case study on DenseNet121 chest X-ray pneumonia classification with validation-tuned thresholding and Grad-CAM explainability." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('eslam_portfolio_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <header class="navbar scrolled">
-    <nav class="container nav-inner" aria-label="Case study navigation">
-      <a href="../index.html" class="brand"><span class="brand-mark">&lt;</span>Eslam<span class="brand-mark">/&gt;</span></a>
-      <div class="nav-actions">
-        <a href="../index.html#projects" class="btn-nav-cv">← All Projects</a>
-        <a href="https://github.com/Eslammohammedd/Medical-Image-Diagnosis-System" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.85rem;">GitHub Repo</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="../index.html" class="brand">Eslam Mohammed</a>
+      <nav aria-label="Case study navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#projects" class="nav-link">All Projects</a></li>
+          <li><a href="autonomous-perception.html" class="nav-link">Autonomous</a></li>
+          <li><a href="elevvo-nlp.html" class="nav-link">Elevvo NLP</a></li>
+          <li><a href="codveda-data-science.html" class="nav-link">Codveda DS</a></li>
+        </ul>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">Dark mode</button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main class="container" style="padding: calc(var(--nav-h) + 3rem) 0 4rem; max-width: 920px;">
-    <span class="section-kicker">CASE STUDY · COMPUTER VISION · RESEARCH PROTOTYPE</span>
-    <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 0.4rem 0 0.8rem;">Medical Image Diagnosis System</h1>
-    <p class="hero-lead" style="max-width: 72ch;">
-      Reproducible binary chest X-ray classification prototype (<strong>Normal vs. Pneumonia</strong> on PneumoniaMNIST 224×224) engineered with DenseNet121 transfer learning, MD5 cross-split deduplication, validation-only Youden's J threshold calibration, live Grad-CAM explainability, Docker, and 20 passing <code>pytest</code> tests.
-    </p>
-
-    <div class="modal-scope" style="margin-bottom: 2rem;">
-      <strong>Clinical &amp; Privacy Disclaimer:</strong> This is an educational and research prototype trained exclusively on the public MedMNIST PneumoniaMNIST benchmark (Normal vs. Pneumonia). It is <strong>not clinically validated</strong>, does not diagnose other pathologies, and does not accept or store private patient health records.
-    </div>
-
-    <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 2.2rem;">
-      <div class="metric-card"><span class="metric-val">93.43%</span><span class="metric-name">Test Accuracy</span><span class="metric-sub">624 held-out images</span></div>
-      <div class="metric-card"><span class="metric-val">0.9899</span><span class="metric-name">ROC-AUC</span><span class="metric-sub">Deduplicated val split</span></div>
-      <div class="metric-card"><span class="metric-val">99.49%</span><span class="metric-name">Recall (Sensitivity)</span><span class="metric-sub">TP=388, FN=2</span></div>
-      <div class="metric-card"><span class="metric-val">83.33%</span><span class="metric-name">Specificity</span><span class="metric-sub">TN=195, FP=39</span></div>
-      <div class="metric-card"><span class="metric-val">94.98%</span><span class="metric-name">F1 Score</span><span class="metric-sub">Threshold 0.4795</span></div>
-    </div>
-
-    <section style="margin-bottom: 2.2rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 0.75rem;">1. Problem Statement &amp; Leakage Audit</h2>
-      <p style="color: var(--text-muted); margin-bottom: 0.8rem;">
-        Medical imaging models frequently suffer from inflated validation metrics caused by duplicate images overlapping across splits and arbitrary threshold selection on test sets. Running MD5 hash checks uncovered <strong>8 exact duplicates</strong> overlapping between the official training and validation splits.
-      </p>
-      <ul class="tl-list">
-        <li>Removed all 8 train/validation duplicates to form <code>clean_val</code> (516 images) with verified zero overlap (<code>train ∩ clean_val = 0</code>, <code>train ∩ test = 0</code>, <code>clean_val ∩ test = 0</code>).</li>
-        <li>Calibrated the decision threshold strictly on <code>clean_val</code> using Youden's J statistic (<code>0.4795</code>) before touching the 624-image held-out test set.</li>
-      </ul>
-    </section>
-
-    <section style="margin-bottom: 2.2rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 0.75rem;">2. Architecture &amp; Training Pipeline</h2>
-      <ul class="tl-list">
-        <li><strong>Backbone:</strong> Pretrained <code>DenseNet121</code> adapted for 2-class softmax output (<code>Normal</code>, <code>Pneumonia</code>).</li>
-        <li><strong>Training Setup:</strong> Class-weighted <code>CrossEntropyLoss</code>, Mixed Precision (<code>AMP</code>), AdamW + learning rate scheduler, early stopping (Best Epoch 7/10 on NVIDIA L4 GPU).</li>
-        <li><strong>Explainability:</strong> Hooked <code>denseblock4</code> activations and gradients for live Grad-CAM heatmaps inside the Streamlit dashboard.</li>
-        <li><strong>Software Quality:</strong> Containerized with <code>Dockerfile</code>, automatic CPU/GPU device selection, clean checkpoint handling, and <strong>20/20 passing pytest tests</strong> running on GitHub Actions CI.</li>
-      </ul>
-    </section>
-
-    <section style="margin-bottom: 2.2rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">3. Verified Evaluation Visuals</h2>
-      <div style="display: grid; gap: 1.25rem;">
-        <figure style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem;">
-          <img src="../assets/medical_gradcam_samples_v2.png" alt="Grad-CAM visual explanations on chest X-ray samples" loading="lazy" style="border-radius: 8px; width: 100%;" />
-          <figcaption style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.6rem;">Figure 1: Grad-CAM activation maps from DenseNet121 denseblock4 highlighting thoracic regions driving predictions.</figcaption>
-        </figure>
-        <figure style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem;">
-          <img src="../assets/medical_roc_confusion_v2.png" alt="ROC curve and confusion matrix for clean_val_v2" loading="lazy" style="border-radius: 8px; width: 100%;" />
-          <figcaption style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.6rem;">Figure 2: Held-out test ROC curve (AUROC 0.9899) and Confusion Matrix (TN=195, FP=39, FN=2, TP=388) at validation threshold 0.4795.</figcaption>
-        </figure>
-        <figure style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem;">
-          <img src="../assets/medical_training_curves_v2.png" alt="Training and validation loss/accuracy curves" loading="lazy" style="border-radius: 8px; width: 100%;" />
-          <figcaption style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.6rem;">Figure 3: 10-epoch training and clean-validation convergence curves (Best Epoch 7).</figcaption>
-        </figure>
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="breadcrumb">← Back to Featured Projects</a>
+        <p class="proj-kicker">Deep Learning · Medical Imaging &amp; Explainability</p>
+        <h1>Medical Image Diagnosis System</h1>
+        <p class="case-lead">
+          Transfer-learning DenseNet121 classifier trained on PneumoniaMNIST (224×224) for binary Normal vs. Pneumonia screening, paired with validation-selected thresholding, Grad-CAM heatmaps, and Dockerized Streamlit inference.
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/Eslammohammedd/Medical-Image-Diagnosis-System" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Repository ↗</a>
+        </div>
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span class="lbl">Dataset</span><span class="val">PneumoniaMNIST (224px)</span></div>
+          <div class="case-meta-item"><span class="lbl">Held-Out AUROC</span><span class="val">0.9899 (624 X-rays)</span></div>
+          <div class="case-meta-item"><span class="lbl">Recall / Specificity</span><span class="val">99.49% / 83.33%</span></div>
+          <div class="case-meta-item"><span class="lbl">Stack</span><span class="val">PyTorch · Grad-CAM · Docker</span></div>
+        </div>
       </div>
     </section>
 
-    <section style="margin-bottom: 2.5rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 0.75rem;">4. Honest Limitations &amp; Future Work</h2>
-      <ul class="tl-list">
-        <li>Patient-level independence beyond the official MedMNIST benchmark split cannot be guaranteed because patient IDs are not published in PneumoniaMNIST.</li>
-        <li>Future improvements include multi-label thoracic datasets (CheXpert / NIH ChestX-ray14 with explicit patient-grouped splits), probability calibration (ECE / temperature scaling), and ONNX Runtime deployment.</li>
-      </ul>
-    </section>
+    <div class="container case-content">
+      <section class="case-section">
+        <h2>Methodology &amp; Threshold Selection</h2>
+        <p>
+          The model uses ImageNet-pretrained DenseNet121 fine-tuned with mixed precision (AMP), AdamW (`lr=1e-4`), cosine annealing, and early stopping on NVIDIA L4 GPU (best checkpoint at Epoch 7/10 in 151.73s).
+        </p>
+        <p>
+          Rather than tuning the classification cutoff on test data, the decision threshold (`0.4795`) was selected strictly on the validation split (using Youden's J statistic) and then frozen for single-pass evaluation on the 624 held-out test X-rays.
+        </p>
+      </section>
 
-    <div class="card-actions" style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
-      <a href="https://github.com/Eslammohammedd/Medical-Image-Diagnosis-System" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source Code</a>
-      <a href="autonomous-perception.html" class="btn btn-secondary">Next Case Study: Autonomous Perception →</a>
+      <section class="case-section">
+        <h2>Held-Out Test Metrics (624 Chest X-Rays)</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Held-out chest X-ray classification metrics table">
+          <table class="data-table">
+            <thead>
+              <tr><th>Metric</th><th>Held-Out Test (Val Threshold = 0.4795)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>AUROC</td><td class="num">0.9899</td></tr>
+              <tr><td>Accuracy</td><td class="num">93.43%</td></tr>
+              <tr><td>Precision</td><td class="num">90.87%</td></tr>
+              <tr><td>Recall (Sensitivity)</td><td class="num">99.49%</td></tr>
+              <tr><td>Specificity</td><td class="num">83.33%</td></tr>
+              <tr><td>F1 Score / Macro-F1</td><td class="num">94.98% / 92.73%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Explainability &amp; Diagnostic Plots</h2>
+        <figure class="figure-card">
+          <img src="../assets/medical_gradcam_samples_v2.webp" alt="Grad-CAM saliency maps highlighting lung regions on chest X-ray test samples" width="1200" height="600" loading="lazy" />
+          <figcaption>Grad-CAM heatmaps highlighting spatial lung regions driving Normal vs. Pneumonia predictions.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="../assets/medical_roc_confusion_v2.webp" alt="ROC curve showing 0.9899 AUROC and confusion matrix on 624 held-out X-rays" width="1200" height="375" loading="lazy" />
+          <figcaption>ROC curve (AUROC 0.9899) and confusion matrix evaluated at the validation-selected threshold (0.4795).</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section">
+        <h2>Scope &amp; Clinical Disclaimer</h2>
+        <div class="note-callout">
+          This system is an educational research prototype trained solely on binary Normal vs. Pneumonia pediatric chest X-rays from PneumoniaMNIST. It does not detect other thoracic pathologies and is not approved for clinical diagnosis.
+        </div>
+      </section>
+
+      <nav class="case-pager" aria-label="Case study pagination">
+        <a href="autonomous-perception.html" class="btn btn-secondary">← Autonomous Perception</a>
+        <a href="elevvo-nlp.html" class="btn btn-primary">Next: Elevvo NLP →</a>
+      </nav>
     </div>
   </main>
-  <script>if (localStorage.getItem('portfolio_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');</script>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 Eslam Mohammed Abdullah</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="https://github.com/Eslammohammedd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:eng.eslammohammedd@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
 </body>
 </html>

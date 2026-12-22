@@ -1,5 +1,5 @@
 """
-Automated Local QA Suite for Portfolio Website (Phase 3G):
+Automated Local QA Suite for Portfolio Website:
 - Link & local asset validation (all HTML pages)
 - Secret & credential scanning (no exposed API keys or .env)
 - SEO & Accessibility structural checks (title, meta, JSON-LD, alt, skip-link, aria)
@@ -30,57 +30,70 @@ SECRET_PATTERNS = [
 ]
 
 
-def audit_html(html_path: Path) -> dict:
-    txt = html_path.read_text(encoding="utf-8")
-    rel = html_path.relative_to(ROOT).as_posix()
+def check_metadata(html_path: Path, txt: str) -> list[str]:
     issues: list[str] = []
-
-    # Title & Meta
     if not re.search(r"<title>.+?</title>", txt, re.S):
         issues.append("Missing <title>")
     if html_path.name != "404.html" and 'name="description"' not in txt:
         issues.append("Missing meta description")
     if 'rel="icon"' not in txt:
         issues.append("Missing favicon")
-
-    # Dead '#' links
     dead_hrefs = re.findall(r'href\s*=\s*"#"', txt)
     if dead_hrefs:
         issues.append(f"Found {len(dead_hrefs)} dead href='#' links")
+    return issues
 
-    # Local asset / page links check
-    local_refs = re.findall(r'(?:href|src)\s*=\s*"([^"]+)"', txt)
-    checked_local = 0
-    for ref in local_refs:
+
+def check_local_refs(html_path: Path, txt: str) -> tuple[int, list[str]]:
+    issues: list[str] = []
+    checked = 0
+    for ref in re.findall(r'(?:href|src)\s*=\s*"([^"]+)"', txt):
         if ref.startswith(("http://", "https://", "mailto:", "#", "data:")):
             continue
         clean_ref = ref.split("#")[0].split("?")[0]
         if not clean_ref:
             continue
-        target = (html_path.parent / clean_ref).resolve()
-        checked_local += 1
+        checked += 1
+        if clean_ref.startswith("/portfolio/"):
+            rel_sub = clean_ref[len("/portfolio/"):]
+            target = (ROOT / (rel_sub if rel_sub else "index.html")).resolve()
+        else:
+            target = (html_path.parent / clean_ref).resolve()
         if not target.exists():
             issues.append(f"Broken local reference: {ref}")
+    return checked, issues
 
-    # Images alt check
+
+def check_images_and_index(html_path: Path, txt: str) -> tuple[int, list[str]]:
+    issues: list[str] = []
     imgs = re.findall(r"<img\b[^>]*>", txt)
     for img in imgs:
         if 'alt="' not in img or 'alt=""' in img:
             issues.append(f"Image missing descriptive alt: {img[:60]}")
-
-    # Index-specific SEO / A11y checks
     if html_path.name == "index.html":
-        for req in ['application/ld+json', 'rel="canonical"', 'class="skip-link"', 'id="playground"', 'id="recruiter-modal"']:
+        for req in ['application/ld+json', 'rel="canonical"', 'class="skip-link"', 'id="hero-video"', 'id="theme-toggle"', 'id="menu-btn"', 'id="cert-toggle-btn"']:
             if req not in txt:
                 issues.append(f"Missing expected index.html feature: {req}")
+    return len(imgs), issues
 
-    return {"file": rel, "checked_local_refs": checked_local, "images": len(imgs), "issues": issues}
+
+def audit_html(html_path: Path) -> dict:
+    txt = html_path.read_text(encoding="utf-8")
+    checked_local, ref_issues = check_local_refs(html_path, txt)
+    img_count, img_issues = check_images_and_index(html_path, txt)
+    issues = check_metadata(html_path, txt) + ref_issues + img_issues
+    return {
+        "file": html_path.relative_to(ROOT).as_posix(),
+        "checked_local_refs": checked_local,
+        "images": img_count,
+        "issues": issues,
+    }
 
 
 def secret_scan() -> list[str]:
     findings: list[str] = []
     for p in ROOT.rglob("*"):
-        if not p.is_file() or p.suffix.lower() in {".png", ".jpg", ".gif", ".pdf", ".zip"} or ".git" in p.parts:
+        if not p.is_file() or p.suffix.lower() in {".png", ".jpg", ".gif", ".webp", ".webm", ".mp4", ".pdf", ".zip"} or ".git" in p.parts:
             continue
         if p.name == ".env":
             findings.append(f"Forbidden .env file present: {p}")
@@ -96,7 +109,6 @@ def main() -> None:
     page_results = [audit_html(p) for p in HTML_FILES]
     secrets = secret_scan()
     all_issues = [i for r in page_results for i in r["issues"]] + secrets
-
     report = {
         "passed": len(all_issues) == 0,
         "pages_audited": len(page_results),

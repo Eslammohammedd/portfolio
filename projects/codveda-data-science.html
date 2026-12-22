@@ -3,55 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Case study of Codveda Technologies Data Science Internship: 9 tasks refactored into Scikit-learn Pipelines, SARIMAX forecasting, 5-fold CV NLP LinearSVC, and TensorFlow MNIST, verified by 8 pytest tests." />
-  <title>Case Study: Codveda Data Science Internship (9 Tasks) | Eslam Mohammed Abdullah</title>
+  <title>Codveda Data Science Suite — Case Study | Eslam Mohammed Abdullah</title>
+  <meta name="description" content="Case study on nine leakage-free data science and ML pipelines covering regression, classification, SARIMAX forecasting, imbalanced NLP, and TensorFlow CNNs." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('eslam_portfolio_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <header class="navbar scrolled">
-    <nav class="container nav-inner" aria-label="Case study navigation">
-      <a href="../index.html" class="brand"><span class="brand-mark">&lt;</span>Eslam<span class="brand-mark">/&gt;</span></a>
-      <div class="nav-actions">
-        <a href="../index.html#projects" class="btn-nav-cv">← All Projects</a>
-        <a href="https://github.com/Eslammohammedd/Codveda-Technologies-Data-Science-Intern" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.85rem;">GitHub Repo</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="../index.html" class="brand">Eslam Mohammed</a>
+      <nav aria-label="Case study navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#projects" class="nav-link">All Projects</a></li>
+          <li><a href="autonomous-perception.html" class="nav-link">Autonomous</a></li>
+          <li><a href="medical-image-diagnosis.html" class="nav-link">Medical AI</a></li>
+          <li><a href="elevvo-nlp.html" class="nav-link">Elevvo NLP</a></li>
+        </ul>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">Dark mode</button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main class="container" style="padding: calc(var(--nav-h) + 3rem) 0 4rem; max-width: 920px;">
-    <span class="section-kicker">CASE STUDY · DATA SCIENCE &amp; MACHINE LEARNING · MAY–JUN 2026</span>
-    <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 0.4rem 0 0.8rem;">Codveda Technologies Data Science Internship (9 Tasks)</h1>
-    <p class="hero-lead" style="max-width: 72ch;">
-      Nine end-to-end data science deliverables across three difficulty tiers — refactored from exploratory notebooks into reusable <code>sklearn.pipeline.Pipeline</code> and <code>ColumnTransformer</code> modules fit strictly on training folds and verified by <strong>8/8 passing pytest tests</strong> and GitHub Actions CI.
-    </p>
-
-    <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 2.2rem;">
-      <div class="metric-card"><span class="metric-val">R² 0.8921</span><span class="metric-name">House Price Regression</span><span class="metric-sub">RMSE 2.8130 · MAE 2.0411</span></div>
-      <div class="metric-card"><span class="metric-val">75.63</span><span class="metric-name">SARIMAX Test RMSE</span><span class="metric-sub">Improved from 80.66 baseline</span></div>
-      <div class="metric-card"><span class="metric-val">64.25%</span><span class="metric-name">NLP Macro-F1 (CV)</span><span class="metric-sub">Up from 47.52% · LinearSVC</span></div>
-      <div class="metric-card"><span class="metric-val">97.51%</span><span class="metric-name">MNIST Neural Net</span><span class="metric-sub">TensorFlow 2.21.0 · 8/8 pytest</span></div>
-    </div>
-
-    <section style="margin-bottom: 2.2rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 0.85rem;">1. Engineering Improvements Across All 3 Tiers</h2>
-      <ul class="tl-list">
-        <li><strong>Preprocessing Hygiene (<code>src/pipelines.py</code>):</strong> Encapsulated imputation, scaling, encoding, and vectorization inside <code>Pipeline</code> and <code>ColumnTransformer</code> objects so statistics are fit exclusively on training splits.</li>
-        <li><strong>Regression &amp; Classification:</strong> House price regression reached <code>R² = 0.8921</code> (<code>RMSE = 2.8130</code>, <code>MAE = 2.0411</code>); 3-class Iris SVM achieved <code>96.67%</code> Accuracy and <code>96.66%</code> Macro-F1.</li>
-        <li><strong>Chronological Time-Series Forecasting:</strong> Enforced strict temporal ordering with <code>SARIMAX(1,1,1)(1,1,1,12)</code>, reducing out-of-sample RMSE from <code>80.66</code> to <code>75.63</code>.</li>
-        <li><strong>Imbalanced NLP Sentiment Tuning:</strong> Replaced baseline bag-of-words with 5-fold Stratified Cross-Validation over <code>LinearSVC</code> + character n-grams (<code>char_wb 3–5</code>), lifting held-out Macro-F1 from <code>47.52%</code> to <code>64.25%</code> (<code>62.79%</code> Accuracy).</li>
-        <li><strong>Deep Learning &amp; EDA:</strong> Trained a TensorFlow <code>2.21.0</code> MNIST neural network to <code>97.51%</code> test accuracy and delivered reproducible EDA and BeautifulSoup web-scraping scripts.</li>
-      </ul>
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="breadcrumb">← Back to Featured Projects</a>
+        <p class="proj-kicker">Data Science &amp; ML Engineering · 9 End-to-End Tasks</p>
+        <h1>Codveda Data Science Suite</h1>
+        <p class="case-lead">
+          Nine progressive data science projects spanning web scraping, data cleaning, leakage-free scikit-learn pipelines, chronological SARIMAX forecasting, imbalanced NLP classification, and TensorFlow CNNs.
+        </p>
+        <div class="hero-actions">
+          <a href="https://codveda-technologies-data-science-intern-bk3vgecogbuyxwkaqbmam.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Demo ↗</a>
+          <a href="https://github.com/Eslammohammedd/Codveda-Technologies-Data-Science-Intern" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Repository ↗</a>
+        </div>
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span class="lbl">Regression (Housing)</span><span class="val">R² 0.8921</span></div>
+          <div class="case-meta-item"><span class="lbl">Imbalanced NLP Test</span><span class="val">64.25% Macro-F1</span></div>
+          <div class="case-meta-item"><span class="lbl">MNIST CNN (TF)</span><span class="val">97.51% Test Acc</span></div>
+          <div class="case-meta-item"><span class="lbl">Live App</span><span class="val">Streamlit Cloud</span></div>
+        </div>
+      </div>
     </section>
 
-    <div class="card-actions" style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
-      <a href="https://github.com/Eslammohammedd/Codveda-Technologies-Data-Science-Intern" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source Code</a>
-      <a href="medical-image-diagnosis.html" class="btn btn-secondary">Next Case Study: Medical Image Diagnosis →</a>
+    <div class="container case-content">
+      <section class="case-section">
+        <h2>Leakage-Free Engineering Practices</h2>
+        <ul>
+          <li><strong>Split Before Preprocessing:</strong> Every pipeline in <code>src/pipelines.py</code> splits raw datasets into train and held-out test sets before fitting imputers, scalers, encoders, or TF-IDF vectorizers.</li>
+          <li><strong>Chronological Time-Series Splitting:</strong> Forecasting models evaluate on a strict trailing holdout window (120 train / 24 test months) with zero random shuffling.</li>
+          <li><strong>Unified Held-Out Evaluation for NLP:</strong> Candidate text classifiers were compared via 5-fold Stratified Cross-Validation strictly on the training fold, then evaluated once on the same untouched held-out test split.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Verified Held-Out Evaluation Results</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Codveda Data Science verified evaluation results table">
+          <table class="data-table">
+            <thead>
+              <tr><th>Task</th><th>Dataset &amp; Split</th><th>Model</th><th>Held-Out Test Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Housing Regression</td><td>506 rows (80/20)</td><td>Random Forest Pipeline</td><td class="num">R² 0.8921 · RMSE 2.8130 · MAE 2.0411</td></tr>
+              <tr><td>Species Classification</td><td>Iris (3 classes, stratified)</td><td>RBF SVM Pipeline</td><td class="num">96.67% Acc · 96.66% Macro-F1</td></tr>
+              <tr><td>Time-Series Forecasting</td><td>Airline Passengers (120/24)</td><td>SARIMAX(1,1,1)(1,1,1,12)</td><td class="num">RMSE 75.63 · MAE 69.90</td></tr>
+              <tr><td>Imbalanced NLP (Baseline)</td><td>Sentiment Reviews (8 classes)</td><td>Word TF-IDF + LogReg</td><td class="num">47.52% Macro-F1 (Train CV: 53.74%)</td></tr>
+              <tr><td><strong>Imbalanced NLP (Selected)</strong></td><td>Sentiment Reviews (same test)</td><td><code>char_wb (3,5)</code> TF-IDF + Balanced LinearSVC</td><td class="num"><strong>64.25% Macro-F1</strong> (Train CV: 66.10%)</td></tr>
+              <tr><td>Image Classification</td><td>MNIST (60k / 10k)</td><td>TensorFlow CNN (L4 GPU)</td><td class="num">97.51% Test Acc · 0.0787 Loss</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <nav class="case-pager" aria-label="Case study pagination">
+        <a href="elevvo-nlp.html" class="btn btn-secondary">← Elevvo NLP</a>
+        <a href="../index.html#projects" class="btn btn-primary">Back to All Projects →</a>
+      </nav>
     </div>
   </main>
-  <script>if (localStorage.getItem('portfolio_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');</script>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 Eslam Mohammed Abdullah</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="https://github.com/Eslammohammedd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:eng.eslammohammedd@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
 </body>
 </html>
