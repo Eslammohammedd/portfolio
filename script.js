@@ -430,4 +430,17 @@
     e.target.disabled = true;
     e.target.textContent = 'Recorded Demo Loaded';
   });
+
+  /* ---------- VIEW ALL CERTIFICATIONS TOGGLE ---------- */
+  const toggleCertsBtn = document.getElementById('toggle-certs-btn');
+  const extraCerts = document.querySelectorAll('.cert-extra');
+  toggleCertsBtn?.addEventListener('click', () => {
+    const expanded = toggleCertsBtn.getAttribute('aria-expanded') === 'true';
+    extraCerts.forEach(c => {
+      c.hidden = expanded;
+      if (!expanded) c.classList.add('visible');
+    });
+    toggleCertsBtn.setAttribute('aria-expanded', String(!expanded));
+    toggleCertsBtn.textContent = expanded ? 'View All Certifications (9)' : 'Show Top 6 Certifications';
+  });
 })();
