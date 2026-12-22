@@ -147,7 +147,7 @@
     kitti: {
       mode: 'video',
       label: 'Fine-Tuned YOLOv8n (KITTI 4-Class)',
-      metric: '0.7845 mAP50 (+148.6%) · 104.5 FPS L4',
+      metric: '0.7845 mAP50 (+148.6%) · 39.60 FPS with DeepSORT on L4',
     },
     med: {
       mode: 'image',
