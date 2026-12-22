@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Case study of Codveda Technologies Data Science Internship: 9 leak-free Scikit-learn Pipeline tasks including regression (R2 0.8921), SARIMAX forecasting (RMSE 75.63), 5-fold CV NLP (64.25% Macro-F1), and TensorFlow MNIST (97.51%)." />
-  <title>Case Study: Codveda Data Science Pipelines | Eslam Mohammed Abdullah</title>
+  <meta name="description" content="Case study of Codveda Technologies Data Science Internship: 9 tasks refactored into Scikit-learn Pipelines, SARIMAX forecasting, 5-fold CV NLP LinearSVC, and TensorFlow MNIST, verified by 8 pytest tests." />
+  <title>Case Study: Codveda Data Science Internship (9 Tasks) | Eslam Mohammed Abdullah</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,27 +23,27 @@
   </header>
 
   <main class="container" style="padding: calc(var(--nav-h) + 3rem) 0 4rem; max-width: 920px;">
-    <span class="section-kicker">CASE STUDY · DATA SCIENCE &amp; ML · REMOTE INTERNSHIP (MAY–JUN 2026)</span>
-    <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 0.4rem 0 0.8rem;">Codveda Technologies Data Science Pipelines (9 Tasks)</h1>
+    <span class="section-kicker">CASE STUDY · DATA SCIENCE &amp; MACHINE LEARNING · MAY–JUN 2026</span>
+    <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 0.4rem 0 0.8rem;">Codveda Technologies Data Science Internship (9 Tasks)</h1>
     <p class="hero-lead" style="max-width: 72ch;">
-      Nine end-to-end data science deliverables across three difficulty tiers, refactored from exploratory notebooks into leak-free <code>sklearn.pipeline.Pipeline</code> and <code>ColumnTransformer</code> modules validated by <strong>8/8 passing pytest tests</strong> and GitHub Actions CI.
+      Nine end-to-end data science deliverables across three difficulty tiers — refactored from exploratory notebooks into reusable <code>sklearn.pipeline.Pipeline</code> and <code>ColumnTransformer</code> modules fit strictly on training folds and verified by <strong>8/8 passing pytest tests</strong> and GitHub Actions CI.
     </p>
 
     <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 2.2rem;">
       <div class="metric-card"><span class="metric-val">R² 0.8921</span><span class="metric-name">House Price Regression</span><span class="metric-sub">RMSE 2.8130 · MAE 2.0411</span></div>
-      <div class="metric-card"><span class="metric-val">96.67%</span><span class="metric-name">Iris 3-Class SVM</span><span class="metric-sub">96.66% Macro-F1</span></div>
-      <div class="metric-card"><span class="metric-val">75.63</span><span class="metric-name">SARIMAX Test RMSE</span><span class="metric-sub">Down from 80.66 baseline</span></div>
+      <div class="metric-card"><span class="metric-val">75.63</span><span class="metric-name">SARIMAX Test RMSE</span><span class="metric-sub">Improved from 80.66 baseline</span></div>
       <div class="metric-card"><span class="metric-val">64.25%</span><span class="metric-name">NLP Macro-F1 (CV)</span><span class="metric-sub">Up from 47.52% · LinearSVC</span></div>
-      <div class="metric-card"><span class="metric-val">97.51%</span><span class="metric-name">MNIST Test Accuracy</span><span class="metric-sub">TensorFlow 2.21.0</span></div>
+      <div class="metric-card"><span class="metric-val">97.51%</span><span class="metric-name">MNIST Neural Net</span><span class="metric-sub">TensorFlow 2.21.0 · 8/8 pytest</span></div>
     </div>
 
     <section style="margin-bottom: 2.2rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 0.85rem;">1. Engineering Refactors &amp; Leakage Prevention</h2>
+      <h2 style="font-size: 1.35rem; margin-bottom: 0.85rem;">1. Engineering Improvements Across All 3 Tiers</h2>
       <ul class="tl-list">
-        <li><strong>Unified Pipeline Module (`src/pipelines.py`):</strong> Encapsulated imputation, scaling, encoding, and estimators inside <code>Pipeline</code> + <code>ColumnTransformer</code> so test-set statistics never leak into training transforms.</li>
-        <li><strong>Chronological Time-Series Split:</strong> Replaced random splitting with strict chronological evaluation for <code>SARIMAX(1,1,1)(1,1,1,12)</code>, improving test RMSE from <code>80.66</code> to <code>75.63</code>.</li>
-        <li><strong>Imbalanced NLP Optimization:</strong> Applied 5-fold stratified cross-validation comparing linear models and n-gram ranges; switching to <code>LinearSVC</code> + character n-grams (<code>char_wb 3–5</code>) lifted held-out Macro-F1 from <code>47.52%</code> to <code>64.25%</code> (<code>62.79%</code> accuracy).</li>
-        <li><strong>Automated Verification:</strong> Added 8 unit/pipeline tests in <code>pytest</code> executed automatically via GitHub Actions CI.</li>
+        <li><strong>Preprocessing Hygiene (<code>src/pipelines.py</code>):</strong> Encapsulated imputation, scaling, encoding, and vectorization inside <code>Pipeline</code> and <code>ColumnTransformer</code> objects so statistics are fit exclusively on training splits.</li>
+        <li><strong>Regression &amp; Classification:</strong> House price regression reached <code>R² = 0.8921</code> (<code>RMSE = 2.8130</code>, <code>MAE = 2.0411</code>); 3-class Iris SVM achieved <code>96.67%</code> Accuracy and <code>96.66%</code> Macro-F1.</li>
+        <li><strong>Chronological Time-Series Forecasting:</strong> Enforced strict temporal ordering with <code>SARIMAX(1,1,1)(1,1,1,12)</code>, reducing out-of-sample RMSE from <code>80.66</code> to <code>75.63</code>.</li>
+        <li><strong>Imbalanced NLP Sentiment Tuning:</strong> Replaced baseline bag-of-words with 5-fold Stratified Cross-Validation over <code>LinearSVC</code> + character n-grams (<code>char_wb 3–5</code>), lifting held-out Macro-F1 from <code>47.52%</code> to <code>64.25%</code> (<code>62.79%</code> Accuracy).</li>
+        <li><strong>Deep Learning &amp; EDA:</strong> Trained a TensorFlow <code>2.21.0</code> MNIST neural network to <code>97.51%</code> test accuracy and delivered reproducible EDA and BeautifulSoup web-scraping scripts.</li>
       </ul>
     </section>
 

@@ -189,9 +189,20 @@
   const mScope = document.getElementById('modal-scope');
   const mLinks = document.getElementById('modal-links');
 
+  let lastFocusEl = null;
+  function trapFocus(container, e) {
+    if (e.key !== 'Tab') return;
+    const focusables = [...container.querySelectorAll('a[href], button:not([disabled]), textarea, input, [tabindex]:not([tabindex="-1"])')];
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
   function openModal(key) {
     const d = PROJECT_DATA[key];
     if (!d || !modal) return;
+    lastFocusEl = document.activeElement;
     mKicker.textContent = d.kicker;
     mTitle.textContent = d.title;
     mSummary.textContent = d.summary;
@@ -218,12 +229,14 @@
 
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-close')?.focus();
   }
 
   function closeModal() {
     if (!modal) return;
     modal.hidden = true;
     document.body.style.overflow = '';
+    lastFocusEl?.focus?.();
   }
 
   document.querySelectorAll('[data-modal]').forEach(btn => {
@@ -233,7 +246,14 @@
     el.addEventListener('click', closeModal);
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+    if (modal && !modal.hidden) {
+      if (e.key === 'Escape') closeModal();
+      else trapFocus(modal, e);
+    }
+    if (recModal && !recModal.hidden) {
+      if (e.key === 'Escape') { recModal.hidden = true; document.body.style.overflow = ''; lastFocusEl?.focus?.(); }
+      else trapFocus(recModal, e);
+    }
   });
 
   /* ---------- COPY EMAIL & HONEST MAILTO FORM ---------- */
