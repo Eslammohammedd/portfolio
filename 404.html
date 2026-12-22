@@ -3,20 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — Page Not Found | Eslam Mohammed Abdullah</title>
+  <title>Page Not Found | Eslam Mohammed Abdullah</title>
+  <meta name="robots" content="noindex" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('eslam_portfolio_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="container" style="min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 2rem 0;">
-    <div style="max-width: 480px;">
-      <span class="section-kicker">ERROR 404</span>
-      <h1 style="font-size: 2.4rem; margin: 0.5rem 0 0.75rem;">Page Not Found</h1>
-      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
-        The page you requested does not exist or was moved. Return to the portfolio home to explore verified AI, Computer Vision, and NLP projects.
-      </p>
-      <a href="index.html" class="btn btn-primary">Back to Portfolio Home</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.html" class="brand">Eslam Mohammed</a>
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="error-wrap">
+    <div class="error-card">
+      <p class="error-code">404</p>
+      <h1>Page not found</h1>
+      <p>The page you requested does not exist or may have moved. Return to the main portfolio to explore projects and case studies.</p>
+      <a href="index.html" class="btn btn-primary">Back to Portfolio</a>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 Eslam Mohammed Abdullah</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/Eslammohammedd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:eng.eslammohammedd@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>

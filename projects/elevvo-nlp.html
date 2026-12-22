@@ -3,63 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Case study of Elevvo Pathways NLP Internship: 8 modular NLP tasks including DistilBERT SQuAD QA, T5-Small summarization, spaCy NER, and SentenceTransformers resume matching, verified by 31 pytest tests." />
-  <title>Case Study: Elevvo NLP Internship (8 Tasks) | Eslam Mohammed Abdullah</title>
+  <title>Elevvo NLP Internship — Case Study | Eslam Mohammed Abdullah</title>
+  <meta name="description" content="Case study on eight reproducible NLP pipelines spanning text classification, NER, DistilBERT QA, T5 summarization, and semantic resume screening." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('eslam_portfolio_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <header class="navbar scrolled">
-    <nav class="container nav-inner" aria-label="Case study navigation">
-      <a href="../index.html" class="brand"><span class="brand-mark">&lt;</span>Eslam<span class="brand-mark">/&gt;</span></a>
-      <div class="nav-actions">
-        <a href="../index.html#projects" class="btn-nav-cv">← All Projects</a>
-        <a href="https://github.com/Eslammohammedd/Elevvo-NLP-Internship" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.85rem;">GitHub Repo</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="../index.html" class="brand">Eslam Mohammed</a>
+      <nav aria-label="Case study navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#projects" class="nav-link">All Projects</a></li>
+          <li><a href="autonomous-perception.html" class="nav-link">Autonomous</a></li>
+          <li><a href="medical-image-diagnosis.html" class="nav-link">Medical AI</a></li>
+          <li><a href="codveda-data-science.html" class="nav-link">Codveda DS</a></li>
+        </ul>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main class="container" style="padding: calc(var(--nav-h) + 3rem) 0 4rem; max-width: 920px;">
-    <span class="section-kicker">CASE STUDY · NATURAL LANGUAGE PROCESSING · AUG–SEP 2025</span>
-    <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 0.4rem 0 0.8rem;">Elevvo Pathways NLP Internship (8 Modular Tasks)</h1>
-    <p class="hero-lead" style="max-width: 72ch;">
-      Eight end-to-end NLP applications spanning classical text classification, named entity recognition, unsupervised topic modeling, extractive question answering, abstractive summarization, and semantic resume-to-JD matching — validated by <strong>31/31 passing pytest tests</strong> and GitHub Actions CI.
-    </p>
-
-    <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 2.2rem;">
-      <div class="metric-card"><span class="metric-val">88.1%</span><span class="metric-name">AG News 4-Class F1</span><span class="metric-sub">Linear SVM + TF-IDF</span></div>
-      <div class="metric-card"><span class="metric-val">85.3%</span><span class="metric-name">IMDb Sentiment Acc</span><span class="metric-sub">85.1% F1 · LogReg</span></div>
-      <div class="metric-card"><span class="metric-val">74.2% F1</span><span class="metric-name">SQuAD v1.1 QA</span><span class="metric-sub">57.0% EM · DistilBERT</span></div>
-      <div class="metric-card"><span class="metric-val">31 / 31</span><span class="metric-name">Automated Tests</span><span class="metric-sub">GitHub Actions CI Matrix</span></div>
-    </div>
-
-    <section style="margin-bottom: 2.2rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 0.85rem;">1. Complete 8-Task Breakdown &amp; Verified Metrics</h2>
-      <ul class="tl-list">
-        <li><strong>Task 1 — IMDb Sentiment Analysis:</strong> 85.3% Accuracy, 85.1% F1 using TF-IDF vectorization and Logistic Regression.</li>
-        <li><strong>Task 2 — AG News 4-Class Classification:</strong> 88.1% Accuracy &amp; F1 using Linear SVM with clean preprocessing.</li>
-        <li><strong>Task 3 — LIAR Fake-News Classification:</strong> 62.5% Accuracy using n-gram features and regularized linear classification.</li>
-        <li><strong>Task 4 — Named Entity Recognition:</strong> <code>spaCy</code> NER pipeline extracting <code>PER</code>, <code>ORG</code>, and <code>LOC</code> entities with <code>displaCy</code> visualization.</li>
-        <li><strong>Task 5 — Topic Modeling:</strong> Unsupervised <code>LDA</code> and <code>NMF</code> topic extraction on news corpora.</li>
-        <li><strong>Task 6 — Extractive Question Answering (SQuAD v1.1):</strong> <code>DistilBERT</code> reaching 74.2% F1 and 57.0% Exact Match after fixing span-selection decoding (<code>select_best_span</code>).</li>
-        <li><strong>Task 7 — Abstractive Summarization (CNN/DailyMail):</strong> <code>T5-Small</code> achieving 0.317 ROUGE-1 and 0.237 ROUGE-L.</li>
-        <li><strong>Task 8 — Semantic Resume Screening:</strong> <code>SentenceTransformers (all-mpnet-base-v2)</code> scoring <code>0.7706</code> mean top-1 <em>cosine similarity</em> across 5 sample resumes × 3 job descriptions, deployed with a Streamlit interface.</li>
-      </ul>
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="breadcrumb">← Back to Featured Projects</a>
+        <p class="proj-kicker">Natural Language Processing · 8-Task Engineering Suite</p>
+        <h1>Elevvo NLP Internship</h1>
+        <p class="case-lead">
+          Eight modular NLP tasks covering classical TF-IDF classifiers, spaCy named entity recognition, DistilBERT extractive QA, T5 abstractive summarization, and semantic resume-to-job matching—backed by an interactive live demo.
+        </p>
+        <div class="hero-actions">
+          <a href="https://elevvo-nlp-internship-b7vqsw7retnj44xtyziqmp.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Demo ↗</a>
+          <a href="https://github.com/Eslammohammedd/Elevvo-NLP-Internship" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Repository ↗</a>
+        </div>
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span class="lbl">Scope</span><span class="val">8 End-to-End Tasks</span></div>
+          <div class="case-meta-item"><span class="lbl">AG News (Linear SVM)</span><span class="val">88.10% Accuracy</span></div>
+          <div class="case-meta-item"><span class="lbl">SQuAD QA (DistilBERT)</span><span class="val">74.21% F1</span></div>
+          <div class="case-meta-item"><span class="lbl">Live App</span><span class="val">Streamlit Cloud</span></div>
+        </div>
+      </div>
     </section>
 
-    <div class="modal-scope" style="margin-bottom: 2rem;">
-      <strong>Metric Clarity &amp; Limitations:</strong> The <code>0.7706</code> figure in Task 8 measures mean top-1 <em>cosine similarity</em> on a small synthetic resume/JD benchmark — it is <strong>not</strong> classification accuracy. Production deployment would require labeled ranking pairs (NDCG@K / MRR) and bias auditing.
-    </div>
+    <div class="container case-content">
+      <section class="case-section">
+        <h2>Task-by-Task Evaluation Summary</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Task</th><th>Dataset / Sample</th><th>Best Model</th><th>Measured Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Sentiment Analysis</td><td>IMDb (2,000 test)</td><td>TF-IDF + Logistic Regression</td><td class="num">85.30% Acc · 85.12% F1</td></tr>
+              <tr><td>2. News Classification</td><td>AG News (2,000 test, 4 classes)</td><td>TF-IDF + Linear SVM</td><td class="num">88.10% Acc · 88.08% Macro-F1</td></tr>
+              <tr><td>3. Fake News Detection</td><td>LIAR (1,283 test, binary)</td><td>TF-IDF + Logistic Regression</td><td class="num">62.51% Acc · 60.22% Macro-F1</td></tr>
+              <tr><td>4. Named Entity Recognition</td><td>News text benchmark</td><td>spaCy <code>en_core_web_md</code></td><td class="num">~92% Acc (vs ~85% sm)</td></tr>
+              <tr><td>6. Question Answering</td><td>SQuAD v1.1 (100 questions)</td><td><code>distilbert-base-cased-distilled-squad</code></td><td class="num">57.0% EM · 74.21% F1</td></tr>
+              <tr><td>7. Text Summarization</td><td>CNN/DailyMail (50 articles)</td><td><code>t5-small</code> (Abstractive)</td><td class="num">ROUGE-1 0.3168 · ROUGE-2 0.1273</td></tr>
+              <tr><td>8. Resume Screening</td><td>Mock set (5 resumes / 3 JDs)</td><td><code>all-mpnet-base-v2</code></td><td class="num">0.7706 Avg Top-1 Cosine</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <div class="card-actions" style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
-      <a href="https://github.com/Eslammohammedd/Elevvo-NLP-Internship" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source Code</a>
-      <a href="../elevvo/Elevvo_Portfolio.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Interactive Showcase</a>
-      <a href="codveda-data-science.html" class="btn btn-secondary">Next Case Study: Codveda Data Science →</a>
+      <section class="case-section">
+        <h2>Interactive Live Demo</h2>
+        <p>
+          The deployed Streamlit web application exposes lightweight, low-latency TF-IDF cosine resume matching and multi-class news categorization directly in the browser without requiring GPU hosting.
+        </p>
+      </section>
+
+      <nav class="case-pager" aria-label="Case study pagination">
+        <a href="medical-image-diagnosis.html" class="btn btn-secondary">← Medical Image Diagnosis</a>
+        <a href="codveda-data-science.html" class="btn btn-primary">Next: Codveda Data Science →</a>
+      </nav>
     </div>
   </main>
-  <script>if (localStorage.getItem('portfolio_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');</script>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 Eslam Mohammed Abdullah</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="https://github.com/Eslammohammedd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:eng.eslammohammedd@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
 </body>
 </html>

@@ -3,93 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Technical case study of Autonomous Perception Dashboard: YOLOv8n + DeepSORT benchmarked over 1,000 frames on NVIDIA L4 at 106.47 FPS model-only and 72.02 FPS full pipeline." />
-  <title>Case Study: Autonomous Perception Dashboard | Eslam Mohammed Abdullah</title>
+  <title>Autonomous Perception Dashboard — Case Study | Eslam Mohammed Abdullah</title>
+  <meta name="description" content="Case study on fine-tuning YOLOv8n on KITTI 2D road-user classes and building a real-time DeepSORT perception dashboard." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('eslam_portfolio_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <header class="navbar scrolled">
-    <nav class="container nav-inner" aria-label="Case study navigation">
-      <a href="../index.html" class="brand"><span class="brand-mark">&lt;</span>Eslam<span class="brand-mark">/&gt;</span></a>
-      <div class="nav-actions">
-        <a href="../index.html#projects" class="btn-nav-cv">← All Projects</a>
-        <a href="https://github.com/Eslammohammedd/autonomous-perception-dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.85rem;">GitHub Repo</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="../index.html" class="brand">Eslam Mohammed</a>
+      <nav aria-label="Case study navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#projects" class="nav-link">All Projects</a></li>
+          <li><a href="medical-image-diagnosis.html" class="nav-link">Medical AI</a></li>
+          <li><a href="elevvo-nlp.html" class="nav-link">Elevvo NLP</a></li>
+          <li><a href="codveda-data-science.html" class="nav-link">Codveda DS</a></li>
+        </ul>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main class="container" style="padding: calc(var(--nav-h) + 3rem) 0 4rem; max-width: 920px;">
-    <span class="section-kicker">CASE STUDY · COMPUTER VISION · REAL-TIME BENCHMARK</span>
-    <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 0.4rem 0 0.8rem;">Autonomous Perception Dashboard</h1>
-    <p class="hero-lead" style="max-width: 72ch;">
-      Traffic perception prototype combining pretrained <strong>YOLOv8n</strong> detection, <strong>DeepSORT</strong> multi-object tracking (auto CPU/GPU), low-light gamma enhancement, GDPR Gaussian blurring, and interactive Plotly telemetry — benchmarked across <strong>1,000 frames</strong> on an <strong>NVIDIA L4 GPU</strong>.
-    </p>
-
-    <div class="modal-scope" style="margin-bottom: 2rem;">
-      <strong>Scope &amp; Benchmark Honesty:</strong> This is a computer vision perception prototype, not a production autonomous-driving control stack. Monocular speed and distance estimates are approximate without camera homography calibration, and all FPS metrics below were measured specifically on an <strong>NVIDIA L4 GPU</strong> at <code>768×432</code>.
-    </div>
-
-    <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 2.2rem;">
-      <div class="metric-card"><span class="metric-val">0.7845</span><span class="metric-name">KITTI mAP50</span><span class="metric-sub">Baseline: 0.3155 (+148.6%)</span></div>
-      <div class="metric-card"><span class="metric-val">0.5213</span><span class="metric-name">KITTI mAP50-95</span><span class="metric-sub">Baseline: 0.1633 (+219.3%)</span></div>
-      <div class="metric-card"><span class="metric-val">0.7733</span><span class="metric-name">Test F1 Score</span><span class="metric-sub">P: 0.8461 · R: 0.7120</span></div>
-      <div class="metric-card"><span class="metric-val">104.47 FPS</span><span class="metric-name">Fine-Tuned Model</span><span class="metric-sub">9.43 ms median · 72.02 FPS full</span></div>
-    </div>
-
-    <section style="margin-bottom: 2.2rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 0.75rem;">1. Custom KITTI Fine-Tuning &amp; Scene-Clustered Split</h2>
-      <ul class="tl-list">
-        <li><strong>Dataset &amp; License:</strong> KITTI 2D Object Detection (<code>CC BY-NC-SA 3.0</code>, 6,354 clean images mapped to 4 classes: <code>car</code>, <code>truck</code>, <code>pedestrian</code>, <code>cyclist</code>).</li>
-        <li><strong>Scene-Overlap Control:</strong> Visual embedding connected-component clustering (<code>cosine sim &gt; 0.985</code>) partitioned 5,524 scene clusters into stratified 70/15/15 splits (4,447 train / 955 val / 952 held-out test, 5,439 test instances).</li>
-        <li><strong>Held-Out Test Improvement (25 Epochs, AMP, NVIDIA L4):</strong> mAP50 jumped from <code>0.3155</code> to <code>0.7845</code> (+148.6%), mAP50-95 from <code>0.1633</code> to <code>0.5213</code> (+219.3%), and F1 from <code>0.3763</code> to <code>0.7733</code>.</li>
-        <li><strong>Per-Class mAP50 (Fine-Tuned):</strong> <code>car</code> 0.9348, <code>truck</code> 0.8549, <code>cyclist</code> 0.7334, <code>pedestrian</code> 0.6147.</li>
-      </ul>
-    </section>
-
-    <section style="margin-bottom: 2.2rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 0.75rem;">2. Pipeline Architecture &amp; 1,000-Frame Benchmark</h2>
-      <ul class="tl-list">
-        <li><strong>Preprocessing:</strong> Optional low-light gamma enhancement in OpenCV to stabilize detection in dim frames.</li>
-        <li><strong>Detection &amp; Tracking:</strong> Pretrained <code>YOLOv8n</code> paired with <code>DeepSORT</code> for persistent vehicle/pedestrian IDs with automatic CPU/GPU fallback.</li>
-        <li><strong>Privacy &amp; Telemetry:</strong> Gaussian blurring for privacy-sensitive regions (GDPR prototype) and real-time Plotly/Streamlit telemetry charts.</li>
-        <li><strong>Benchmark Protocol:</strong> 20 warm-up frames excluded, followed by 1,000 timed frames across 2 licensed traffic videos at <code>768×432</code> on NVIDIA L4.</li>
-      </ul>
-    </section>
-
-    <section style="margin-bottom: 2.2rem;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">2. Recorded Output &amp; On-Demand Demo Clip</h2>
-      <figure style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem;">
-        <img src="../assets/av_perception_screenshot.png" alt="Autonomous Perception Dashboard tracking screenshot" style="border-radius: 8px; width: 100%;" />
-        <figcaption style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.6rem;">Figure 1: Real Streamlit perception dashboard showing bounding boxes, persistent DeepSORT IDs, and telemetry.</figcaption>
-      </figure>
-      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem;">
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-          <strong>Recorded Benchmark Clip (3.5 MB GIF):</strong> Loaded on demand to keep initial page weight fast.
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="breadcrumb">← Back to Featured Projects</a>
+        <p class="proj-kicker">Computer Vision · Object Detection &amp; Tracking</p>
+        <h1>Autonomous Perception Dashboard</h1>
+        <p class="case-lead">
+          Domain-adapted YOLOv8n object detector fine-tuned on KITTI 2D road-user classes and integrated with DeepSORT multi-object tracking, speed estimation, and automated license-plate blurring.
         </p>
-        <button type="button" id="load-gif-btn" class="btn btn-secondary">Load Recorded Detection Demo GIF</button>
-        <div id="gif-container" style="margin-top: 0.85rem;" hidden></div>
+        <div class="hero-actions">
+          <a href="https://github.com/Eslammohammedd/autonomous-perception-dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Repository ↗</a>
+        </div>
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span class="lbl">Dataset</span><span class="val">KITTI 2D (4 Classes)</span></div>
+          <div class="case-meta-item"><span class="lbl">Fine-Tuned mAP50</span><span class="val">0.7845 (+148.6%)</span></div>
+          <div class="case-meta-item"><span class="lbl">KITTI Model-Only GPU</span><span class="val">104.47 FPS (L4)</span></div>
+          <div class="case-meta-item"><span class="lbl">Stack</span><span class="val">PyTorch · YOLOv8 · DeepSORT</span></div>
+        </div>
       </div>
     </section>
 
-    <div class="card-actions" style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
-      <a href="https://github.com/Eslammohammedd/autonomous-perception-dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source Code</a>
-      <a href="elevvo-nlp.html" class="btn btn-secondary">Next Case Study: Elevvo NLP →</a>
+    <div class="container case-content">
+      <section class="case-section">
+        <h2>Problem &amp; Engineering Objective</h2>
+        <p>
+          Off-the-shelf COCO-pretrained detectors struggle on domain-specific autonomous driving imagery—particularly smaller pedestrians, distant cyclists, and tightly clustered road vehicles—while lacking temporal identity tracking across video frames.
+        </p>
+        <p>
+          This project fine-tunes a lightweight YOLOv8n backbone on the KITTI 2D Object Detection benchmark (mapped cleanly to 4 road-user classes: Car, Truck, Pedestrian, and Cyclist) and pairs it with a modular Streamlit perception interface supporting DeepSORT tracking and privacy-preserving plate anonymization.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>Authentic Held-Out Test Visuals</h2>
+        <figure class="figure-card">
+          <video muted loop playsinline controls preload="metadata" poster="../assets/kitti_hero_poster.webp" width="960" height="336">
+            <source src="../assets/kitti_hero_demo.webm" type="video/webm" />
+            <img src="../assets/kitti_hero_poster.webp" alt="Fine-tuned YOLOv8n KITTI held-out test detection preview" width="1024" height="358" />
+          </video>
+          <figcaption>Held-out KITTI test footage annotated with the fine-tuned 4-class YOLOv8n model (NVIDIA L4 inference).</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section">
+        <h2>Detection Evaluation (KITTI 2D Held-Out Test Split)</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Model</th><th>Precision</th><th>Recall</th><th>mAP50</th><th>mAP50-95</th><th>F1 Score</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Baseline YOLOv8n (COCO Pretrained)</td><td class="num">0.4357</td><td class="num">0.3401</td><td class="num">0.3155</td><td class="num">0.1633</td><td class="num">0.3820</td></tr>
+              <tr><td><strong>Fine-Tuned YOLOv8n (KITTI 4-Class)</strong></td><td class="num">0.8315</td><td class="num">0.7227</td><td class="num">0.7845</td><td class="num">0.5213</td><td class="num">0.7733</td></tr>
+              <tr><td>Relative Improvement</td><td class="num">+90.8%</td><td class="num">+112.5%</td><td class="num">+148.6%</td><td class="num">+219.3%</td><td class="num">+102.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Throughput &amp; Latency Benchmarks (Separated by Scope)</h2>
+        <div class="note-callout">
+          <strong>Benchmark Separation:</strong> Model-only inference speeds and full DeepSORT tracking pipeline speeds are reported separately below so baseline and fine-tuned runs are never conflated.
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Configuration</th><th>Hardware</th><th>Throughput</th><th>Median Latency</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Fine-Tuned KITTI YOLOv8n (Model-Only)</strong></td><td>NVIDIA L4 GPU</td><td class="num">104.47 FPS</td><td class="num">9.43 ms</td></tr>
+              <tr><td>Baseline COCO YOLOv8n (Model-Only, 1,000 frames)</td><td>NVIDIA L4 GPU</td><td class="num">106.47 FPS</td><td class="num">9.20 ms</td></tr>
+              <tr><td>Baseline COCO YOLOv8n + DeepSORT + Drawing (Full Pipeline)</td><td>NVIDIA L4 GPU</td><td class="num">72.02 FPS</td><td class="num">10.32 ms</td></tr>
+              <tr><td>Fine-Tuned KITTI YOLOv8n (Inference-Only Export)</td><td>CPU (Colab)</td><td class="num">4.68 FPS</td><td class="num">213.7 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Limitations &amp; Next Steps</h2>
+        <ul>
+          <li>A dedicated end-to-end DeepSORT tracking benchmark using the fine-tuned KITTI weights on labeled multi-object tracking sequences (MOTA/IDF1) is planned next.</li>
+          <li>Monocular speed estimation depends on camera calibration assumptions and is intended for prototype visualization rather than safety-critical control.</li>
+        </ul>
+      </section>
+
+      <nav class="case-pager" aria-label="Case study pagination">
+        <a href="../index.html#projects" class="btn btn-secondary">← All Projects</a>
+        <a href="medical-image-diagnosis.html" class="btn btn-primary">Next: Medical Image Diagnosis →</a>
+      </nav>
     </div>
   </main>
 
-  <script>
-    if (localStorage.getItem('portfolio_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
-    document.getElementById('load-gif-btn')?.addEventListener('click', (e) => {
-      const box = document.getElementById('gif-container');
-      box.innerHTML = '<img src="../assets/av_perception_demo.gif" alt="Recorded YOLOv8 and DeepSORT traffic perception clip" style="border-radius:8px;width:100%;" />';
-      box.hidden = false;
-      e.target.disabled = true;
-      e.target.textContent = 'Recorded Demo Loaded';
-    });
-  </script>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 Eslam Mohammed Abdullah</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="https://github.com/Eslammohammedd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:eng.eslammohammedd@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
 </body>
 </html>

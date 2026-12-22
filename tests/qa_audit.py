@@ -66,7 +66,7 @@ def check_images_and_index(html_path: Path, txt: str) -> tuple[int, list[str]]:
         if 'alt="' not in img or 'alt=""' in img:
             issues.append(f"Image missing descriptive alt: {img[:60]}")
     if html_path.name == "index.html":
-        for req in ['application/ld+json', 'rel="canonical"', 'class="skip-link"', 'id="playground"', 'id="recruiter-modal"']:
+        for req in ['application/ld+json', 'rel="canonical"', 'class="skip-link"', 'id="hero-video"', 'id="theme-toggle"', 'id="menu-btn"', 'id="cert-toggle-btn"']:
             if req not in txt:
                 issues.append(f"Missing expected index.html feature: {req}")
     return len(imgs), issues
@@ -88,7 +88,7 @@ def audit_html(html_path: Path) -> dict:
 def secret_scan() -> list[str]:
     findings: list[str] = []
     for p in ROOT.rglob("*"):
-        if not p.is_file() or p.suffix.lower() in {".png", ".jpg", ".gif", ".pdf", ".zip"} or ".git" in p.parts:
+        if not p.is_file() or p.suffix.lower() in {".png", ".jpg", ".gif", ".webp", ".webm", ".mp4", ".pdf", ".zip"} or ".git" in p.parts:
             continue
         if p.name == ".env":
             findings.append(f"Forbidden .env file present: {p}")
