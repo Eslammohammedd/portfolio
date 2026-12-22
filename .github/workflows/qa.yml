@@ -1,0 +1,28 @@
+name: Portfolio QA & Security Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run HTML, Link, SEO, A11y & Secret Scan Audit
+        run: python tests/qa_audit.py
+      - name: Verify JavaScript Syntax
+        run: |
+          node --check script.js
+          node --check data/portfolio-data.js
