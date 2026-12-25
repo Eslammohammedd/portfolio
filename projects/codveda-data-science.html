@@ -50,16 +50,16 @@
         <p class="proj-kicker">Data Science &amp; ML Engineering · 9 End-to-End Tasks</p>
         <h1>Codveda Data Science Suite</h1>
         <p class="case-lead">
-          Nine progressive data science projects spanning web scraping, data cleaning, leakage-free scikit-learn pipelines, chronological SARIMAX forecasting, imbalanced NLP classification, and TensorFlow CNNs.
+          Nine progressive data science workflows spanning web scraping, data cleaning, split-before-fit scikit-learn pipelines, chronological SARIMAX forecasting, imbalanced NLP classification, and a TensorFlow neural network notebook.
         </p>
         <div class="hero-actions">
           <a href="https://codveda-technologies-data-science-intern-bk3vgecogbuyxwkaqbmam.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Demo ↗</a>
           <a href="https://github.com/Eslammohammedd/Codveda-Technologies-Data-Science-Intern" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Repository ↗</a>
         </div>
         <div class="case-meta-grid">
-          <div class="case-meta-item"><span class="lbl">Regression (Housing)</span><span class="val">R² 0.8921</span></div>
-          <div class="case-meta-item"><span class="lbl">Imbalanced NLP Test</span><span class="val">64.25% Macro-F1</span></div>
-          <div class="case-meta-item"><span class="lbl">MNIST CNN (TF)</span><span class="val">97.51% Test Acc</span></div>
+          <div class="case-meta-item"><span class="lbl">Regression (Housing)</span><span class="val">R² 0.8924</span></div>
+          <div class="case-meta-item"><span class="lbl">Imbalanced NLP Test</span><span class="val">66.50% Macro-F1</span></div>
+          <div class="case-meta-item"><span class="lbl">SARIMAX Forecast</span><span class="val">RMSE 75.63</span></div>
           <div class="case-meta-item"><span class="lbl">Live App</span><span class="val">Streamlit Cloud</span></div>
         </div>
       </div>
@@ -67,7 +67,7 @@
 
     <div class="container case-content">
       <section class="case-section">
-        <h2>Leakage-Free Engineering Practices</h2>
+        <h2>Reproducible Engineering Practices</h2>
         <ul>
           <li><strong>Split Before Preprocessing:</strong> Every pipeline in <code>src/pipelines.py</code> splits raw datasets into train and held-out test sets before fitting imputers, scalers, encoders, or TF-IDF vectorizers.</li>
           <li><strong>Chronological Time-Series Splitting:</strong> Forecasting models evaluate on a strict trailing holdout window (120 train / 24 test months) with zero random shuffling.</li>
@@ -83,12 +83,11 @@
               <tr><th>Task</th><th>Dataset &amp; Split</th><th>Model</th><th>Held-Out Test Result</th></tr>
             </thead>
             <tbody>
-              <tr><td>Housing Regression</td><td>506 rows (80/20)</td><td>Random Forest Pipeline</td><td class="num">R² 0.8921 · RMSE 2.8130 · MAE 2.0411</td></tr>
-              <tr><td>Species Classification</td><td>Iris (3 classes, stratified)</td><td>RBF SVM Pipeline</td><td class="num">96.67% Acc · 96.66% Macro-F1</td></tr>
+              <tr><td>Housing Regression</td><td>506 rows (404/102)</td><td>Random Forest Pipeline</td><td class="num">R² 0.8924 · RMSE 2.8089 · MAE 2.0381</td></tr>
+              <tr><td>Species Classification</td><td>Iris (3 classes, 120/30)</td><td>RBF SVM Pipeline</td><td class="num">96.67% Acc · 96.66% Macro-F1</td></tr>
               <tr><td>Time-Series Forecasting</td><td>Airline Passengers (120/24)</td><td>SARIMAX(1,1,1)(1,1,1,12)</td><td class="num">RMSE 75.63 · MAE 69.90</td></tr>
-              <tr><td>Imbalanced NLP (Baseline)</td><td>Sentiment Reviews (8 classes)</td><td>Word TF-IDF + LogReg</td><td class="num">47.52% Macro-F1 (Train CV: 53.74%)</td></tr>
-              <tr><td><strong>Imbalanced NLP (Selected)</strong></td><td>Sentiment Reviews (same test)</td><td><code>char_wb (3,5)</code> TF-IDF + Balanced LinearSVC</td><td class="num"><strong>64.25% Macro-F1</strong> (Train CV: 66.10%)</td></tr>
-              <tr><td>Image Classification</td><td>MNIST (60k / 10k)</td><td>TensorFlow CNN (L4 GPU)</td><td class="num">97.51% Test Acc · 0.0787 Loss</td></tr>
+              <tr><td><strong>Imbalanced NLP (Selected)</strong></td><td>Sentiment Reviews (8 classes, 169/43)</td><td><code>char_wb (3,5)</code> TF-IDF + Balanced LinearSVC</td><td class="num"><strong>66.50% Macro-F1</strong> · 67.44% Acc (Train CV: 63.24%)</td></tr>
+              <tr><td>Neural Networks</td><td>MNIST (Notebook Workflow)</td><td>TensorFlow Neural Network</td><td class="num">Implemented in <code>03_neural_networks.ipynb</code></td></tr>
             </tbody>
           </table>
         </div>

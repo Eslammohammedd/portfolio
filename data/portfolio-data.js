@@ -51,15 +51,15 @@ window.PORTFOLIO_DATA = {
     ],
     nlpSamples: {
       ai_intern: {
-        resume: 'Cairo University AI undergraduate (GPA 3.75/4.0). Built DenseNet121 PyTorch chest X-ray prototype (0.9899 AUROC, Grad-CAM, Docker, 20 pytest), YOLOv8 + DeepSORT perception dashboard (72.02 FPS on NVIDIA L4), and FastAPI + Google Gemini + PostgreSQL backend.',
+        resume: 'Cairo University AI undergraduate (GPA 3.75/4.0, expected 2027). Built DenseNet121 PyTorch chest X-ray prototype (0.9899 AUROC, Grad-CAM, Docker), fine-tuned YOLOv8n + DeepSORT perception dashboard (0.7845 mAP@50 on 952 KITTI test images; 102.61 FPS detection / 39.60 FPS with DeepSORT on L4), and collaborated on a FastAPI + Google Gemini + PostgreSQL backend.',
         jd: 'Seeking an AI Engineer Intern skilled in Python, PyTorch, Computer Vision, Deep Learning, FastAPI, Docker, and automated testing (pytest) to build and evaluate ML prototypes.'
       },
       nlp_intern: {
-        resume: 'NLP Intern at Elevvo Pathways. Built 8 modular NLP pipelines verified by 31/31 pytest tests: DistilBERT SQuAD QA (74.2% F1), T5-Small summarization (0.317 ROUGE-1), spaCy NER, Linear SVM AG News (88.1% F1), and SentenceTransformers semantic matching.',
+        resume: 'NLP Intern at Elevvo Pathways. Built 8 modular NLP workflows with automated CI: AG News Linear SVM (88.1% Acc, 88.08% Macro-F1), DistilBERT QA, T5-Small summarization, spaCy NER, and experimental SentenceTransformers vs deployed CPU TF-IDF resume matching.',
         jd: 'Looking for an NLP Engineer Intern experienced with Hugging Face Transformers, DistilBERT, T5, spaCy, Scikit-learn, TF-IDF, text classification, and Python.'
       },
       ds_intern: {
-        resume: 'Data Science Intern at Codveda Technologies. Refactored 9 tasks into leak-free Scikit-learn Pipelines (R2 = 0.8921 regression, SARIMAX RMSE 75.63, 5-fold CV LinearSVC 64.25% Macro-F1). Certified in IBM Data Engineering (SQL/ETL) and SRTA-City R.',
+        resume: 'Data Science Intern at Codveda Technologies. Built 9 reproducible workflows using Scikit-learn Pipelines (R2 = 0.8924 housing regression, 96.67% Iris SVM, SARIMAX RMSE 75.63, 8-class LinearSVC 66.50% Macro-F1). Certified in IBM Data Engineering and SRTA-City R.',
         jd: 'Hiring a Data Science Intern proficient in Python, SQL, Pandas, Scikit-learn Pipelines, time-series forecasting (SARIMAX), statistical modeling, and cross-validation.'
       }
     }
